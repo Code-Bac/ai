@@ -9,7 +9,7 @@ Consolidated repository for all CodeBac AI microservices, retrieval assets, and 
 | [`rag-tutor/`](./rag-tutor) | Curriculum-grounded RAG AI Tutor (Grades 1 & 2) | FastAPI, `intfloat/multilingual-e5-base`, OpenAI-compatible LLM | `8000` | `POST /tutor/ask`, `GET /lessons` |
 | [`code-reviewer/`](./code-reviewer) | Static Student Code Reviewer & Socratic Hint Engine | FastAPI, Python `ast`, OpenAI-compatible LLM | `8001` | `POST /review` |
 | [`lesson-summarizer/`](./lesson-summarizer) | Textbook PDF Lesson Summarizer | FastAPI, `pypdf`, Google Gemini (`google-genai`) | `8002` | `POST /api/ai/summarize-pdf`, `GET /health` |
-| [`question-generator/`](./question-generator) | Validated Curriculum Question Bank & Generator API Spec | 11,571 MCQ / True-False items (`questions_all.json`) + Colab API contract | — | `POST /api/v1/question-generator/generate` |
+| [`question-generator/`](./question-generator) | Curriculum Question Generator Service & Validated Question Bank | FastAPI, OpenAI-compatible LLM + 11,571 validated items (`questions_all.json`) | `8003` | `POST /api/v1/question-generator/generate`, `GET /health` |
 
 ## Architecture & Integration
 
@@ -18,7 +18,7 @@ Each standalone service runs independently and is consumed by the backend throug
 - `TUTOR_SERVICE_URL=http://127.0.0.1:8000` -> [`rag-tutor/`](./rag-tutor)
 - `REVIEW_SERVICE_URL=http://127.0.0.1:8001` -> [`code-reviewer/`](./code-reviewer)
 - `SUMMARY_SERVICE_URL=http://127.0.0.1:8002` -> [`lesson-summarizer/`](./lesson-summarizer)
-- `QGEN_SERVICE_URL` / Question Bank import -> [`question-generator/`](./question-generator)
+- `QGEN_SERVICE_URL=http://127.0.0.1:8003` -> [`question-generator/`](./question-generator)
 
 ## Quick Start
 
